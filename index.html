@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple File Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">⇄</span>
+                <h1>Simple <span>Converter</span></h1>
+            </div>
+            <p class="subtitle">Convert images and files instantly, locally on your device.</p>
+        </header>
+
+        <main>
+            <div class="converter-card" id="drop-zone">
+                <div class="card-content">
+                    <div class="upload-icon">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h2>Drag & Drop File</h2>
+                    <p>or click to browse from your device</p>
+                    <input type="file" id="file-input" hidden accept="image/*,text/plain,.pdf">
+                    <button class="primary-btn" onclick="document.getElementById('file-input').click()">Select File</button>
+                </div>
+            </div>
+
+            <div id="processing-view" class="hidden">
+                <div class="file-info">
+                    <div class="file-icon" id="preview-icon">📄</div>
+                    <div class="file-details">
+                        <h3 id="filename">filename.ext</h3>
+                        <p id="filesize">0 KB</p>
+                    </div>
+                </div>
+
+                <div class="conversion-options">
+                    <label for="format-select">Convert to:</label>
+                    <select id="format-select">
+                        <option value="png">PNG</option>
+                        <option value="jpeg">JPG</option>
+                        <option value="webp">WebP</option>
+                    </select>
+                </div>
+
+                <div class="actions">
+                    <button id="convert-btn" class="glow-btn">Convert Now</button>
+                    <button id="reset-btn" class="text-btn">Choose Another</button>
+                </div>
+            </div>
+
+            <div id="result-view" class="hidden">
+                <div class="success-icon">✓</div>
+                <h2>Conversion Complete!</h2>
+                <a id="download-link" class="primary-btn">Download Result</a>
+                <button id="start-over-btn" class="text-btn">Convert More</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Revel Studios. Your files never leave your device.</p>
+        </footer>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

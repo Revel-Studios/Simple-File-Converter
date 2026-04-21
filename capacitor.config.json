@@ -1,0 +1,6 @@
+{
+  "appId": "com.revelstudios.fileconverter",
+  "appName": "Simple File Converter",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
